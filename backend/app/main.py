@@ -4,8 +4,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from loguru import logger
 from starlette.middleware.base import BaseHTTPMiddleware
-from starlette.middleware.forwarded import ForwardedMiddleware
 from starlette.middleware.sessions import SessionMiddleware
+from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
 from app.api.router import api_router
 from app.core import logging
@@ -36,7 +36,7 @@ class CatchAllMiddleware(BaseHTTPMiddleware):
 
 
 app.add_middleware(SessionMiddleware, secret_key=settings.jwt_secret)
-app.add_middleware(ForwardedMiddleware)
+app.add_middleware(ProxyHeadersMiddleware)
 app.add_middleware(CatchAllMiddleware)
 app.add_middleware(
     CORSMiddleware,
